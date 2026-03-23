@@ -1,0 +1,18 @@
+{
+  "M8不锈钢螺栓": {
+    "records": [
+      {"date": "2025-12", "unit_price": 0.38, "supplier": "深圳xx五金", "quantity": 2000},
+      {"date": "2025-09", "unit_price": 0.40, "supplier": "东莞yy制品", "quantity": 1000},
+      {"date": "2025-06", "unit_price": 0.42, "supplier": "深圳xx五金", "quantity": 5000},
+      {"date": "2025-03", "unit_price": 0.45, "supplier": "广州zz实业", "quantity": 3000}
+    ],
+    "average_price": 0.4125
+  },
+  "电源适配器": {
+    "records": [
+      {"date": "2025-12", "unit_price": 12.5, "supplier": "东莞aa电子", "quantity": 500},
+      {"date": "2025-09", "unit_price": 13.0, "supplier": "深圳bb科技", "quantity": 800}
+    ],
+    "average_price": 12.75
+  }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRM 智能采购系统</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>SRM 智能采购系统</h1>
+
+        <!-- 输入区 -->
+        <div class="input-section">
+            <div class="input-row">
+                <input type="text" id="requirement" placeholder="输入采购需求，如：采购1000个M8不锈钢螺栓" onkeydown="if(event.key==='Enter')submitRequest()" />
+                <button class="btn-submit" id="btnSubmit" onclick="submitRequest()">提交</button>
+                <button class="btn-cancel" id="btnCancel" onclick="cancelRequest()">取消</button>
+            </div>
+        </div>
+
+        <!-- 进度区 -->
+        <div class="progress-section" id="progressSection">
+            <h3><span class="spinner" id="spinner"></span>处理中...</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="steps">
+                <div class="step" id="step-login" data-step="login">登录</div>
+                <div class="step" id="step-search" data-step="search">搜索</div>
+                <div class="step" id="step-shop_info" data-step="shop_info">店铺信息</div>
+                <div class="step" id="step-inquiry" data-step="inquiry">询价</div>
+                <div class="step" id="step-collect" data-step="collect">收集回复</div>
+                <div class="step" id="step-analysis" data-step="analysis">成本分析</div>
+            </div>
+            <div class="progress-log" id="progressLog"></div>
+
+            <!-- 验证码 -->
+            <div class="captcha-section" id="captchaSection">
+                <p>请在弹出的浏览器窗口中完成验证码：</p>
+                <img id="captchaImg" />
+            </div>
+        </div>
+
+        <!-- 供应商表格 -->
+        <div class="table-section" id="tableSection">
+            <h3>供应商寻源结果</h3>
+            <div class="filters">
+                <label>评分 >=</label>
+                <select id="filterRating" onchange="applyFilters()">
+                    <option value="0">全部</option>
+                    <option value="4.0">4.0+</option>
+                    <option value="4.5">4.5+</option>
+                </select>
+                <label>交期 <=</label>
+                <select id="filterDelivery" onchange="applyFilters()">
+                    <option value="999">全部</option>
+                    <option value="7">7天</option>
+                    <option value="15">15天</option>
+                    <option value="30">30天</option>
+                </select>
+                <label>规模</label>
+                <select id="filterScale" onchange="applyFilters()">
+                    <option value="">全部</option>
+                    <option value="50">50人+</option>
+                    <option value="100">100人+</option>
+                    <option value="200">200人+</option>
+                </select>
+                <button class="btn-reset" onclick="resetFilters()">重置</button>
+                <button class="btn-compare" id="btnCompare" onclick="showCompare()" disabled>对比选中 (<span id="compareCount">0</span>)</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th width="40"><input type="checkbox" id="checkAll" onchange="toggleAll()" /></th>
+                        <th onclick="sortTable('name')">供应商 <span class="sort-icon"></span></th>
+                        <th onclick="sortTable('rating')">评分 <span class="sort-icon"></span></th>
+                        <th onclick="sortTable('years_in_business')">成立年限 <span class="sort-icon"></span></th>
+                        <th>规模</th>
+                        <th>复购率</th>
+                        <th onclick="sortTable('unit_price')">单价 <span class="sort-icon"></span></th>
+                        <th>MOQ</th>
+                        <th onclick="sortTable('delivery_days')">交期 <span class="sort-icon"></span></th>
+                        <th>付款方式</th>
+                        <th>状态</th>
+                    </tr>
+                </thead>
+                <tbody id="supplierTable"></tbody>
+            </table>
+        </div>
+
+        <!-- 对比面板 -->
+        <div class="compare-section" id="compareSection">
+            <h3>供应商对比</h3>
+            <table class="compare-table" id="compareTable"></table>
+            <button class="btn-reset" onclick="hideCompare()" style="margin-top:12px;">关闭对比</button>
+        </div>
+
+        <!-- 报告区 -->
+        <div class="report-section" id="reportSection">
+            <h3>采购推荐报告</h3>
+            <div id="reportContent"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

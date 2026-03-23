@@ -1,0 +1,69 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, "Microsoft YaHei", sans-serif; background: #f5f7fa; color: #333; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+h1 { text-align: center; margin-bottom: 24px; color: #1a1a2e; }
+
+/* 输入区 */
+.input-section { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.input-row { display: flex; gap: 12px; }
+.input-row input { flex: 1; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; }
+.input-row input:focus { outline: none; border-color: #4a90d9; }
+.btn-submit { padding: 12px 32px; background: #4a90d9; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+.btn-submit:hover { background: #357abd; }
+.btn-submit:disabled { background: #ccc; cursor: not-allowed; }
+.btn-cancel { padding: 12px 32px; background: #e74c3c; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; display: none; }
+
+/* 进度区 */
+.progress-section { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none; }
+.progress-bar-container { background: #e0e0e0; border-radius: 8px; height: 8px; margin: 16px 0; }
+.progress-bar { height: 8px; border-radius: 8px; background: linear-gradient(90deg, #4a90d9, #67b26f); transition: width 0.5s; width: 0%; }
+.steps { display: flex; justify-content: space-between; margin-top: 12px; }
+.step { text-align: center; font-size: 14px; color: #999; }
+.step.active { color: #4a90d9; font-weight: bold; }
+.step.done { color: #67b26f; }
+.spinner { display: inline-block; width: 20px; height: 20px; border: 3px solid #e0e0e0; border-top-color: #4a90d9; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.progress-log { margin-top: 16px; max-height: 120px; overflow-y: auto; font-size: 14px; }
+.progress-log p { padding: 4px 0; border-bottom: 1px solid #f0f0f0; }
+
+/* 验证码 */
+.captcha-section { background: #fff3cd; border-radius: 8px; padding: 16px; margin-top: 12px; display: none; }
+.captcha-section img { max-width: 400px; border: 1px solid #ddd; border-radius: 4px; }
+
+/* 供应商表格 */
+.table-section { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none; }
+.filters { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+.filters select { padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+.filters label { font-size: 14px; color: #666; }
+.btn-reset { padding: 6px 16px; background: #eee; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.btn-compare { padding: 8px 20px; background: #67b26f; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.btn-compare:disabled { background: #ccc; }
+
+table { width: 100%; border-collapse: collapse; }
+th { background: #f8f9fa; padding: 12px 8px; text-align: left; font-size: 14px; border-bottom: 2px solid #e0e0e0; cursor: pointer; user-select: none; white-space: nowrap; }
+th:hover { background: #e8edf2; }
+th .sort-icon { margin-left: 4px; font-size: 12px; }
+td { padding: 10px 8px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+tr:hover { background: #f8f9ff; }
+td input[type="checkbox"] { cursor: pointer; }
+
+.status-quoted { color: #67b26f; font-weight: bold; }
+.status-chatting { color: #f0ad4e; }
+.status-timeout { color: #e74c3c; }
+.status-searching { color: #4a90d9; }
+.status-error { color: #e74c3c; }
+
+/* 对比面板 */
+.compare-section { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none; }
+.compare-table { width: 100%; border-collapse: collapse; }
+.compare-table th, .compare-table td { padding: 10px 12px; border: 1px solid #e0e0e0; text-align: center; }
+.compare-table th { background: #f8f9fa; }
+.best { color: #67b26f; font-weight: bold; }
+
+/* 报告区 */
+.report-section { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: none; }
+.recommendation { background: #e8f5e9; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.recommendation h3 { color: #2e7d32; margin-bottom: 8px; }
+.analysis-item { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+.analysis-item h4 { color: #555; margin-bottom: 4px; }
