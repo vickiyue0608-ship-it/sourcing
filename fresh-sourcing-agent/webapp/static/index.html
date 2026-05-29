@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>供应商寻源 Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="brief-pane" aria-label="寻源条件">
+        <div class="brandline">
+          <span class="mark">SA</span>
+          <div>
+            <strong>Supplier Agent</strong>
+            <small>evidence first sourcing</small>
+          </div>
+        </div>
+
+        <form id="sourcingForm" class="brief-form">
+          <label>
+            <span>品类 / 工艺</span>
+            <textarea name="category" rows="2">塑胶原材料 PC，包含 PC、ABS、PC/ABS，关注通用级、光学级、阻燃级开发经验</textarea>
+          </label>
+          <label>
+            <span>地区要求</span>
+            <input name="region" value="珠三角两个小时车程供应网络，优先东莞、深圳、广州、佛山、惠州" />
+          </label>
+          <label>
+            <span>规模要求</span>
+            <input name="scale" value="营收大于人民币 5 亿，成立时间大于 5 年" />
+          </label>
+          <label>
+            <span>技术与质量要求</span>
+            <textarea name="quality" rows="3">RoHS 2.0、密度测试仪、阻燃仪、水分分析仪；具备改性塑料、阻燃 PC、光学 PC、PC/ABS 相关经验</textarea>
+          </label>
+          <label>
+            <span>人员与客户要求</span>
+            <textarea name="customer" rows="2">有改性工程师，学历本科以上；优先服务过对品质体系要求较高的客户</textarea>
+          </label>
+          <label>
+            <span>交付要求</span>
+            <input name="delivery" value="打样时长小于 7 天，有 PC 聚合能力优先" />
+          </label>
+
+          <div class="form-row">
+            <label class="compact">
+              <span>目标数量</span>
+              <input name="target_count" type="number" min="5" max="80" value="40" />
+            </label>
+            <label class="toggle">
+              <input name="use_codex" type="checkbox" />
+              <span>调用 Codex live search</span>
+            </label>
+          </div>
+
+          <button type="submit" id="runButton">
+            <span>运行寻源</span>
+            <kbd>Ctrl Enter</kbd>
+          </button>
+        </form>
+      </section>
+
+      <section class="workbench" aria-label="寻源工作台">
+        <header class="workbench-head">
+          <div>
+            <p class="eyebrow">workflow</p>
+            <h1>从需求到供应商清单</h1>
+          </div>
+          <div class="run-meta">
+            <span id="modeBadge">verified seed pool</span>
+            <strong id="supplierCount">40</strong>
+            <small>候选供应商</small>
+          </div>
+        </header>
+
+        <ol class="timeline" id="timeline"></ol>
+
+        <section class="split">
+          <article class="panel prompt-panel">
+            <div class="panel-head">
+              <h2>Codex 抓取提示</h2>
+              <button type="button" id="copyPrompt">复制</button>
+            </div>
+            <pre id="promptBox">点击运行后生成。</pre>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>输出文件</h2>
+              <span id="runId">not run yet</span>
+            </div>
+            <ul class="file-list" id="fileList"></ul>
+          </article>
+        </section>
+
+        <section class="supplier-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">shortlist</p>
+              <h2>候选供应商</h2>
+            </div>
+            <input id="filterBox" placeholder="筛选公司、地区、状态、待核验项" />
+          </div>
+          <div class="supplier-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>供应商</th>
+                  <th>地区</th>
+                  <th>分数</th>
+                  <th>状态</th>
+                  <th>待核验项</th>
+                  <th>来源</th>
+                </tr>
+              </thead>
+              <tbody id="supplierRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

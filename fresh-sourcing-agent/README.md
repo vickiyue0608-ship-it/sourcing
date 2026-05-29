@@ -19,3 +19,19 @@ Outputs:
 ## Rule
 
 Supplier names, URLs, and evidence summaries must come from public source records. The evaluator must not invent revenue, founding date, equipment, personnel, polymerization, or delivery evidence.
+
+## Web Workbench
+
+```powershell
+python webapp/server.py
+```
+
+Open `http://127.0.0.1:8765`.
+
+The web app accepts sourcing requirements, generates the Codex live-search prompt, runs the evidence scorer, and renders the supplier shortlist. By default it uses the verified seed pool. If `调用 Codex live search` is enabled, the backend invokes:
+
+```powershell
+codex exec --search --sandbox workspace-write
+```
+
+Codex output is written under `runs/` for review and is ignored by Git.
