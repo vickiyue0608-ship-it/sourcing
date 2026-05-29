@@ -1,0 +1,42 @@
+{
+  "case_id": "pc_prd_2026_05_29",
+  "category": "塑胶原材料 PC 供应商",
+  "region_requirement": "珠三角两个小时车程供应网络",
+  "materials": ["PC", "聚碳酸酯", "ABS", "PC/ABS"],
+  "must_have": [
+    {
+      "id": "region_prd_2h",
+      "description": "供应商位于珠三角两个小时车程供应网络内，或有明确广东/珠三角服务覆盖。"
+    },
+    {
+      "id": "revenue_gt_500m",
+      "description": "营收大于人民币 5 亿。"
+    },
+    {
+      "id": "founded_gt_5y",
+      "description": "成立时间大于 5 年。"
+    },
+    {
+      "id": "quality_equipment",
+      "description": "具备 RoHS 2.0、密度测试仪、阻燃仪、水分分析仪等设备或检测能力。"
+    },
+    {
+      "id": "pc_abs_grade_experience",
+      "description": "具备通用级、光学级、阻燃级 PC、ABS 或 PC/ABS 开发经验。"
+    },
+    {
+      "id": "modified_engineer_bachelor",
+      "description": "有改性工程师，学历本科以上。"
+    },
+    {
+      "id": "sampling_lt_7d",
+      "description": "打样时长小于 7 天。"
+    }
+  ],
+  "nice_to_have": [
+    {
+      "id": "pc_polymerization",
+      "description": "有 PC 聚合能力。"
+    }
+  ]
+}
