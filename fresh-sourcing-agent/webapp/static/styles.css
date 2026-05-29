@@ -80,6 +80,30 @@ textarea {
   gap: 16px;
 }
 
+.paste-box {
+  border: 1px solid var(--line);
+  background: #fbf4e6;
+  padding: 14px;
+}
+
+.paste-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.paste-actions button {
+  min-height: 38px;
+  background: var(--ink);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+.paste-actions button:last-child {
+  background: var(--olive);
+}
+
 label span {
   display: block;
   font-size: 13px;
@@ -334,7 +358,7 @@ pre {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 980px;
+  min-width: 1440px;
 }
 
 th,
@@ -348,13 +372,88 @@ td {
 th {
   color: var(--muted);
   font-size: 12px;
-  text-transform: uppercase;
   background: #fbf5e9;
 }
 
-td:nth-child(4) {
-  font-weight: 800;
+th small {
+  display: block;
   color: var(--clay);
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+td:nth-child(n + 4):nth-child(-n + 11) {
+  min-width: 104px;
+}
+
+.req {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 28px;
+  padding: 4px 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.req-ok {
+  color: #f8fff4;
+  background: var(--ok);
+}
+
+.req-missing {
+  color: #4b2e16;
+  background: color-mix(in srgb, var(--amber) 42%, #fff5df);
+}
+
+.req-neutral {
+  color: var(--muted);
+  background: var(--wash);
+}
+
+.source-viz {
+  min-width: 148px;
+}
+
+.source-type {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 4px 7px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.source-bars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 5px;
+}
+
+.source-bars i {
+  display: block;
+  width: 22px;
+  height: 7px;
+  background: var(--wash);
+}
+
+.source-bars i.on {
+  background: var(--olive);
+}
+
+.source-viz small,
+td small {
+  color: var(--muted);
+}
+
+.row-link {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  padding: 0 10px;
+  background: #eef0df;
 }
 
 a {

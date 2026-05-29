@@ -18,6 +18,17 @@
         </div>
 
         <form id="sourcingForm" class="brief-form">
+          <div class="paste-box">
+            <label>
+              <span>完整需求</span>
+              <textarea id="rawRequirement" rows="7">需要寻找做塑胶原材料 PC 的供应商，地区要求珠三角两个小时之内的车程。规模要求营收大于 5 亿，成立时间大于 5 年。技术上必须有 RoHS 2.0、密度测试仪、阻燃仪、水分分析仪等设备。必须有通用级、光学级、阻燃级的 PC、ABS 等开发经验。要求有改性工程师，学历本科以上。有 PC 聚合能力的优先。要求打样时长小于 7 天。</textarea>
+            </label>
+            <div class="paste-actions">
+              <button type="button" id="pasteParse">粘贴并解析</button>
+              <button type="button" id="parseRequirement">解析文本</button>
+            </div>
+          </div>
+
           <label>
             <span>品类 / 工艺</span>
             <textarea name="category" rows="2">塑胶原材料 PC，包含 PC、ABS、PC/ABS，关注通用级、光学级、阻燃级开发经验</textarea>
@@ -100,21 +111,11 @@
               <p class="eyebrow">shortlist</p>
               <h2>候选供应商</h2>
             </div>
-            <input id="filterBox" placeholder="筛选公司、地区、状态、待核验项" />
+            <input id="filterBox" placeholder="筛选公司、地区、状态、需求项、来源" />
           </div>
           <div class="supplier-table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>供应商</th>
-                  <th>地区</th>
-                  <th>分数</th>
-                  <th>状态</th>
-                  <th>待核验项</th>
-                  <th>来源</th>
-                </tr>
-              </thead>
+              <thead id="supplierHead"></thead>
               <tbody id="supplierRows"></tbody>
             </table>
           </div>
