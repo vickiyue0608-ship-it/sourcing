@@ -1,0 +1,811 @@
+{
+  "mode": "supplier_intelligence",
+  "warning": "结果只包含公开页面中实际抓取到的证据；unknown/missing 不代表供应商不具备能力，只代表本次未取得证据。",
+  "brief": {
+    "category": "塑胶原材料 PC 供应商",
+    "materials": [
+      "PC",
+      "聚碳酸酯",
+      "ABS"
+    ],
+    "processes": [
+      "改性",
+      "聚合",
+      "注塑材料开发"
+    ],
+    "supplier_types": [
+      "raw_material_manufacturer",
+      "compounder",
+      "distributor"
+    ],
+    "target_region": "珠三角两小时车程范围",
+    "must_have": [
+      {
+        "id": "geo_prd_2h",
+        "dimension": "geography",
+        "description": "供应商应位于珠三角两小时车程范围内。",
+        "priority": "must_have",
+        "evidence_required": [
+          "注册地址",
+          "经营地址",
+          "官网地址",
+          "地图位置"
+        ]
+      },
+      {
+        "id": "scale_revenue_500m",
+        "dimension": "scale",
+        "description": "营收大于 5 亿。",
+        "priority": "must_have",
+        "evidence_required": [
+          "官网规模说明",
+          "公开年报",
+          "平台规模信息",
+          "第三方企业信息"
+        ]
+      },
+      {
+        "id": "scale_age_gt_5y",
+        "dimension": "scale",
+        "description": "成立时间大于 5 年。",
+        "priority": "must_have",
+        "evidence_required": [
+          "天眼查成立日期",
+          "工商登记信息"
+        ]
+      },
+      {
+        "id": "quality_rohs_equipment",
+        "dimension": "quality_technical",
+        "description": "必须具备 RoHS 2.0、密度测试仪、阻燃仪、水分分析仪等质量和检测能力。",
+        "priority": "must_have",
+        "evidence_required": [
+          "官网质量页",
+          "设备清单",
+          "实验室介绍",
+          "认证页面"
+        ]
+      },
+      {
+        "id": "technical_pc_abs_grades",
+        "dimension": "quality_technical",
+        "description": "必须有通用级、光学级、阻燃级 PC、ABS 等材料开发经验。",
+        "priority": "must_have",
+        "evidence_required": [
+          "产品页",
+          "材料牌号列表",
+          "TDS",
+          "案例介绍"
+        ]
+      },
+      {
+        "id": "personnel_engineer_bachelor",
+        "dimension": "personnel",
+        "description": "要求有改性工程师，学历本科以上。",
+        "priority": "must_have",
+        "evidence_required": [
+          "招聘页",
+          "团队介绍",
+          "岗位说明",
+          "研发团队说明"
+        ]
+      },
+      {
+        "id": "delivery_sample_lt_7d",
+        "dimension": "delivery",
+        "description": "打样时长小于 7 天。",
+        "priority": "must_have",
+        "evidence_required": [
+          "官网交付说明",
+          "平台交期字段",
+          "客服/平台资料"
+        ]
+      }
+    ],
+    "nice_to_have": [
+      {
+        "id": "cost_pc_polymerization",
+        "dimension": "cost",
+        "description": "有 PC 聚合能力的供应商优先。",
+        "priority": "nice_to_have",
+        "evidence_required": [
+          "官网生产能力",
+          "工艺介绍",
+          "产业链描述",
+          "产品源头说明"
+        ]
+      }
+    ],
+    "exclusions": [
+      "纯贸易商且无法提供官网或生产能力证据",
+      "缺少企业主体核验信息"
+    ],
+    "source_priority": [
+      "official_site",
+      "tianyancha",
+      "b2b_platform",
+      "industry_directory",
+      "search_engine"
+    ],
+    "scoring_weights": {
+      "scale_fit": 0.2,
+      "geography_fit": 0.15,
+      "technical_fit": 0.25,
+      "quality_fit": 0.15,
+      "personnel_fit": 0.08,
+      "cost_fit": 0.07,
+      "delivery_fit": 0.05,
+      "evidence_confidence": 0.05
+    }
+  },
+  "suppliers": [
+    {
+      "supplier_name": "广东塑聚新材料 改性塑料 阻燃ABS 阻燃PBT/PC",
+      "legal_entity_name": "",
+      "aliases": [],
+      "supplier_type": "unknown",
+      "country": "",
+      "province": "广东",
+      "city": "佛山",
+      "address": "",
+      "website": "https://www.sujuplas.com/",
+      "platform_profiles": [],
+      "official_site_profile": {
+        "company_intro": "无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 PBT系列 PC及合金系列 特种工程塑料 其它改性工程塑料 技术与服务 研发体系 检测体系 物流体系 服务体系 定制流程 案例 家电领域 电子电气领域 灯饰及消防领域 新能源汽车领域 家具领域 畜牧业领域 资讯 联系我们 商务合作 联系方式 Language 中文 English EN 中 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 PBT系列 PC及合金系列 特种工程塑料 其它改性工程塑料 技术与服务 研发体系 检测体系 物流体系 服务体系 定制流程 案例 家电领域 电子电气领域 灯饰及消防领域 新能源汽车领域 家具领域 ",
+        "main_products": [],
+        "materials": [
+          "PC",
+          "ABS",
+          "改性"
+        ],
+        "processes": [
+          "改性",
+          "挤出",
+          "注塑"
+        ],
+        "equipment": [],
+        "machine_count": "",
+        "injection_machine_tonnage_range": "",
+        "factory_area": "",
+        "employee_count": "",
+        "annual_capacity": "",
+        "certifications": [],
+        "testing_equipment": [
+          "RoHS",
+          "密度",
+          "阻燃",
+          "实验室",
+          "RoHS 2.0"
+        ],
+        "quality_capabilities": [
+          "RoHS",
+          "UL",
+          "检测",
+          "实验室",
+          "ISO"
+        ],
+        "customer_cases": [],
+        "export_markets": [],
+        "contact_info": {},
+        "source_pages": [
+          "https://www.sujuplas.com/",
+          "https://www.sujuplas.com/abouts.html",
+          "https://www.sujuplas.com/product-110.html",
+          "https://www.sujuplas.com/product-113.html"
+        ]
+      },
+      "tianyancha_profile": {
+        "legal_entity_name": "",
+        "credit_code": "",
+        "founded_date": "",
+        "registered_capital": "",
+        "paid_in_capital": "",
+        "legal_representative": "",
+        "company_status": "",
+        "registered_address": "",
+        "business_scope": "",
+        "industry": "",
+        "insured_employee_count": "",
+        "risk_notes": [],
+        "source_url": "",
+        "queried_at": ""
+      },
+      "evidence": [
+        {
+          "field": "candidate_source",
+          "value": "广东塑聚新材料 改性塑料 阻燃ABS 阻燃PBT/PC",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "search_engine",
+          "evidence_text": "公开搜索结果显示其与改性塑料、RoHS、阻燃 PBT/PC 相关。",
+          "confidence": 0.6,
+          "captured_at": "2026-05-28T20:18:07.475514+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "PC",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 PBT系列 PC及合金系列 特种工程塑料 其它改性工程塑料 技术与服务 研发体系 检测体系 物流体系 服务体系 定制流程 案例 家电领域 电子电气领域 灯饰及消防领域 新能源汽车领域 家具领域 畜牧业领域 资讯 联系我们 商务合作 联系",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.761775+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "ABS",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性P",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.761803+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "改性",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.761809+00:00"
+        },
+        {
+          "field": "testing_equipment",
+          "value": "RoHS",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "30 多个品种 120多个牌号的产品。阻燃类产品已部分获得美国UL认证，部分应用于家电类产品的材料还通过了省级或以上食品卫生检验，均满足欧盟ROHS、Reach、PAHS 和 WEEE 双指令要求。 More + 20000 ㎡ 厂房建设 50000 吨 年产量 2 大 生产基地 8 大 性能检测设备 20 条 双螺杆生产线 2 大 检测实验室 五大系列塑料改性体系",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.761993+00:00"
+        },
+        {
+          "field": "testing_equipment",
+          "value": "密度",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "3 尼龙系列 4 PBT系列 5 合金系列 PP 系列产品兼具优异的耐化学腐蚀性、良好的韧性与刚性平衡，同时具备出色的耐热性和加工性能。产品密度低，可有效减轻制品重量，降低生产成本。经阻燃、增强、填充改性后，广泛应用于汽车领域，如保险杠、仪表盘等零部件；家电领域，常用于洗衣机内筒、空调外壳等；还广泛应用于照明灯饰、消防配件及电子电器、家具等领域，为各领域提供高性",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.761999+00:00"
+        },
+        {
+          "field": "testing_equipment",
+          "value": "阻燃",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.762002+00:00"
+        },
+        {
+          "field": "testing_equipment",
+          "value": "实验室",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "More + 20000 ㎡ 厂房建设 50000 吨 年产量 2 大 生产基地 8 大 性能检测设备 20 条 双螺杆生产线 2 大 检测实验室 五大系列塑料改性体系 · 满足客户的不同需求 Five major product series meet different customer needs 1 PP系列 2 ABS系列 3 尼龙系列 4 PBT系列",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.762005+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "RoHS",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "30 多个品种 120多个牌号的产品。阻燃类产品已部分获得美国UL认证，部分应用于家电类产品的材料还通过了省级或以上食品卫生检验，均满足欧盟ROHS、Reach、PAHS 和 WEEE 双指令要求。 More + 20000 ㎡ 厂房建设 50000 吨 年产量 2 大 生产基地 8 大 性能检测设备 20 条 双螺杆生产线 2 大 检测实验室 五大系列塑料改性体系",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.762148+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "UL",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "万吨。 公司专业生产阻燃、增强阻燃、阻燃合金、玻纤增强、和功能改性等五大系列 30 多个品种 120多个牌号的产品。阻燃类产品已部分获得美国UL认证，部分应用于家电类产品的材料还通过了省级或以上食品卫生检验，均满足欧盟ROHS、Reach、PAHS 和 WEEE 双指令要求。 More + 20000 ㎡ 厂房建设 50000 吨 年产量 2 大 生产基地 8",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.762153+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "检测",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 PBT系列 PC及合金系列 特种工程塑料 其它改性工程塑料 技术与服务 研发体系 检测体系 物流体系 服务体系 定制流程 案例 家电领域 电子电气领域 灯饰及消防领域 新能源汽车领域 家具领域 畜牧业领域 资讯 联系我们 商务合作 联系方式 Language 中文 English EN 中 网站首页 关于",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.762157+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "实验室",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "More + 20000 ㎡ 厂房建设 50000 吨 年产量 2 大 生产基地 8 大 性能检测设备 20 条 双螺杆生产线 2 大 检测实验室 五大系列塑料改性体系 · 满足客户的不同需求 Five major product series meet different customer needs 1 PP系列 2 ABS系列 3 尼龙系列 4 PBT系列",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.762160+00:00"
+        },
+        {
+          "field": "processes",
+          "value": "改性",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.762231+00:00"
+        },
+        {
+          "field": "processes",
+          "value": "挤出",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "5VA/5VB，黄卡号E516219，氧指数28.5-32，球压125℃ 20N，离火熄，不引燃绢纸；遮光、抗高温黄变；高透光率、注塑 / 挤出成型。 应用制品：排插外壳、开关面板、连接器、接线端子、防水接线盒、警报器、电源适配器外壳、应急灯、筒灯、射灯、平板灯、线圈骨架、控制器外壳、电容器外壳、电源插头 家电领域 阻燃/增强/填充PP系列；阻燃abs及PC/P",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.762235+00:00"
+        },
+        {
+          "field": "processes",
+          "value": "注塑",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "4-V0/5VA/5VB，黄卡号E516219，氧指数28.5-32，球压125℃ 20N，离火熄，不引燃绢纸；遮光、抗高温黄变；高透光率、注塑 / 挤出成型。 应用制品：排插外壳、开关面板、连接器、接线端子、防水接线盒、警报器、电源适配器外壳、应急灯、筒灯、射灯、平板灯、线圈骨架、控制器外壳、电容器外壳、电源插头 家电领域 阻燃/增强/填充PP系列；阻燃abs",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.762238+00:00"
+        },
+        {
+          "field": "geography",
+          "value": "佛山",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "> 250KG)， 低密度，低熔脂。 应用制品：农牧业--漏粪板、漏缝板、胶框、蚕框及周转箱 联系我们 181-6984-4213 广东省佛山市顺德区均安镇百安路畅兴大道东10号 塑聚阿里巴巴旗舰店 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP",
+          "confidence": 0.65,
+          "captured_at": "2026-05-28T20:18:07.762403+00:00"
+        },
+        {
+          "field": "geography",
+          "value": "广东",
+          "source_url": "https://www.sujuplas.com/",
+          "source_type": "official_site",
+          "evidence_text": "无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 P",
+          "confidence": 0.65,
+          "captured_at": "2026-05-28T20:18:07.762414+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "PC",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 PBT系列 PC及合金系列 特种工程塑料 其它改性工程塑料 技术与服务 研发体系 检测体系 物流体系 服务体系 定制流程 案例 家电领域 电子电气领域 灯饰及消防领域 新能源汽车领域 家具领域 畜牧业领域 资讯 联系我们 商务合作 联系",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917550+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "ABS",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "关于塑聚_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性P",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917579+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "改性",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "关于塑聚_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917585+00:00"
+        },
+        {
+          "field": "testing_equipment",
+          "value": "RoHS",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "系列30多个品种120多个牌号的产品。阻燃类产品已部分获得美国UL认证，部分应用于家电类产品的材料还通过了省级或以上食品卫生检验，均满足欧盟ROHS、REACH、PAHS和WEEE双指令要求。 产品广泛应用于汽车、电子电器、电工照明、5G、新能源、轨道交通、航空航天、军工、人工智能等领域。 更多 生产体系 塑聚均安生产基地1 均安工厂2017年投产，是企业产能提升、",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917632+00:00"
+        },
+        {
+          "field": "testing_equipment",
+          "value": "RoHS 2.0",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "量管理体系认证； 阻燃PP系列产品已获得美国UL认证、GRS认证； 部分应用于家电类产品的材料通过了省级以上食品卫生检验； 所有产品满足欧盟RoHS 2.0、Reach、PAHS和WEEE双指令要求。 合作伙伴 我们全程提供的技术服务跟踪与支持，为客户提供定制化的阻燃方案与技术服务支持。完善的售前售中，售后服 务，7*24小时专业客服服务，快速响应，及时解决问题! 联系我们",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917636+00:00"
+        },
+        {
+          "field": "testing_equipment",
+          "value": "阻燃",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "关于塑聚_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917638+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "RoHS",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "系列30多个品种120多个牌号的产品。阻燃类产品已部分获得美国UL认证，部分应用于家电类产品的材料还通过了省级或以上食品卫生检验，均满足欧盟ROHS、REACH、PAHS和WEEE双指令要求。 产品广泛应用于汽车、电子电器、电工照明、5G、新能源、轨道交通、航空航天、军工、人工智能等领域。 更多 生产体系 塑聚均安生产基地1 均安工厂2017年投产，是企业产能提升、",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917699+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "ISO",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "研发，实现年销售1亿 2020 产能提升、建立材料测试中心增加生产线:至20条，产能5万吨，实现年销售达1.5亿 2021 知名度提升，通过ISO质量体系认证，申请发明专利成功，预计可实现销售2亿 2022-2024 再创新高，通过高新技术企业认定，通过广东工程技术中心认定，实现年销售3-5亿 2011 2013 2014-2015 2016 2017 2018",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917701+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "UL",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "突破5万吨。 公司专业生产阻燃、增强阻燃、阻燃合金、玻纤增强、和功能改性等五大系列30多个品种120多个牌号的产品。阻燃类产品已部分获得美国UL认证，部分应用于家电类产品的材料还通过了省级或以上食品卫生检验，均满足欧盟ROHS、REACH、PAHS和WEEE双指令要求。 产品广泛应用于汽车、电子电器、电工照明、5G、新能源、轨道交通、航空航天、军工、人工智能等领",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917704+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "检测",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 PBT系列 PC及合金系列 特种工程塑料 其它改性工程塑料 技术与服务 研发体系 检测体系 物流体系 服务体系 定制流程 案例 家电领域 电子电气领域 灯饰及消防领域 新能源汽车领域 家具领域 畜牧业领域 资讯 联系我们 商务合作 联系方式 Language 中文 English EN 中 网站首页 关于",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917707+00:00"
+        },
+        {
+          "field": "processes",
+          "value": "改性",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "关于塑聚_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:07.917721+00:00"
+        },
+        {
+          "field": "geography",
+          "value": "佛山",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "与技术服务支持。完善的售前售中，售后服 务，7*24小时专业客服服务，快速响应，及时解决问题! 联系我们 181-6984-4213 广东省佛山市顺德区均安镇百安路畅兴大道东10号 塑聚阿里巴巴旗舰店 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP",
+          "confidence": 0.65,
+          "captured_at": "2026-05-28T20:18:07.917754+00:00"
+        },
+        {
+          "field": "geography",
+          "value": "广东",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "关于塑聚_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 P",
+          "confidence": 0.65,
+          "captured_at": "2026-05-28T20:18:07.917758+00:00"
+        },
+        {
+          "field": "personnel",
+          "value": "研发团队",
+          "source_url": "https://www.sujuplas.com/abouts.html",
+          "source_type": "official_site",
+          "evidence_text": "三，年销售3000万 2014-2015 扩充产能:增加5条双螺杆生产线，产能提升至1.5万吨，年销售达6000万 2016 扩大市场：扩大研发团队，研发阻燃PP、抗菌ABS产品获得市场追捧，年销售达8000万 2017 规模扩张：在顺德均安建立分厂，并正式注册“塑聚新材料” 2018 引领创新:公司阻燃PP产品获得美国UL黄卡 2019 引进产品线拓宽博士1人，主",
+          "confidence": 0.55,
+          "captured_at": "2026-05-28T20:18:07.917774+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "PC",
+          "source_url": "https://www.sujuplas.com/product-113.html",
+          "source_type": "official_site",
+          "evidence_text": "阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 PBT系列 PC及合金系列 特种工程塑料 其它改性工程塑料 技术与服务 研发体系 检测体系 物流体系 服务体系 定制流程 案例 家电领域 电子电气领域 灯饰及消防领域 新能源汽车领域 家具领域 畜牧业领域 资讯 联系我们 商务合作 联系",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:08.129644+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "ABS",
+          "source_url": "https://www.sujuplas.com/product-113.html",
+          "source_type": "official_site",
+          "evidence_text": "溴锑阻燃PP_阻燃PP_产品中心_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性P",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:08.129677+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "改性",
+          "source_url": "https://www.sujuplas.com/product-113.html",
+          "source_type": "official_site",
+          "evidence_text": "溴锑阻燃PP_阻燃PP_产品中心_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:08.129682+00:00"
+        },
+        {
+          "field": "testing_equipment",
+          "value": "阻燃",
+          "source_url": "https://www.sujuplas.com/product-113.html",
+          "source_type": "official_site",
+          "evidence_text": "溴锑阻燃PP_阻燃PP_产品中心_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:08.129714+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "检测",
+          "source_url": "https://www.sujuplas.com/product-113.html",
+          "source_type": "official_site",
+          "evidence_text": "燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 PBT系列 PC及合金系列 特种工程塑料 其它改性工程塑料 技术与服务 研发体系 检测体系 物流体系 服务体系 定制流程 案例 家电领域 电子电气领域 灯饰及消防领域 新能源汽车领域 家具领域 畜牧业领域 资讯 联系我们 商务合作 联系方式 Language 中文 English EN 中 网站首页 关于",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:08.129760+00:00"
+        },
+        {
+          "field": "processes",
+          "value": "改性",
+          "source_url": "https://www.sujuplas.com/product-113.html",
+          "source_type": "official_site",
+          "evidence_text": "溴锑阻燃PP_阻燃PP_产品中心_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:08.129776+00:00"
+        },
+        {
+          "field": "geography",
+          "value": "佛山",
+          "source_url": "https://www.sujuplas.com/product-113.html",
+          "source_type": "official_site",
+          "evidence_text": "燃增强PP 其他改性PP 汽车用溴锑阻燃 PP 溴锑阻燃PP-FR05 溴锑阻燃PP-FR01 联系我们 181-6984-4213 广东省佛山市顺德区均安镇百安路畅兴大道东10号 塑聚阿里巴巴旗舰店 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP",
+          "confidence": 0.65,
+          "captured_at": "2026-05-28T20:18:08.129811+00:00"
+        },
+        {
+          "field": "geography",
+          "value": "广东",
+          "source_url": "https://www.sujuplas.com/product-113.html",
+          "source_type": "official_site",
+          "evidence_text": "溴锑阻燃PP_阻燃PP_产品中心_无卤阻燃PP-增强阻燃PP-PP阻燃母粒、阻燃ABS、增强阻燃尼龙PA_改性塑料厂家-广东塑聚新材料 网站首页 关于塑聚 关于我们 生产体系 发展历程 团队体系 荣誉资质 合作伙伴 阻燃PP 溴锑阻燃PP 无卤阻燃PP 低卤阻燃PP 玻纤增强PP 阻燃增强PP 其他改性PP 工程塑料 ABS系列 PA系列 P",
+          "confidence": 0.65,
+          "captured_at": "2026-05-28T20:18:08.129814+00:00"
+        }
+      ],
+      "missing_fields": [
+        "scale_revenue_500m",
+        "scale_age_gt_5y",
+        "quality_rohs_equipment",
+        "personnel_engineer_bachelor",
+        "delivery_sample_lt_7d"
+      ],
+      "conflicts": [],
+      "risk_notes": [
+        "天眼查/工商字段未自动登录核验时，不可将成立时间、营收、法定主体视为已确认。"
+      ],
+      "scores": {
+        "scale_fit": 0.0,
+        "geography_fit": 100.0,
+        "technical_fit": 100.0,
+        "quality_fit": 50.0,
+        "personnel_fit": 35.0,
+        "cost_fit": 0.0,
+        "delivery_fit": 0.0,
+        "customer_fit": 0.0,
+        "evidence_confidence": 72.56,
+        "overall_fit": 53.93
+      },
+      "decision": "possible",
+      "reason_to_include": "抓取到部分公开证据，但仍缺少硬性条件核验证据。"
+    },
+    {
+      "supplier_name": "惠州市三优聚碳塑料有限公司 聚碳酸酯PC PC/ABS改性",
+      "legal_entity_name": "",
+      "aliases": [],
+      "supplier_type": "unknown",
+      "country": "",
+      "province": "",
+      "city": "深圳",
+      "address": "",
+      "website": "",
+      "platform_profiles": [],
+      "official_site_profile": {
+        "company_intro": "惠州市三优聚碳塑料有限公司_荣格工业资源网 欢迎来到荣格工业资源网! 荣格工业精彩聚焦 荣格工业资源APP下载入口 供需大厅 Access 登录/注册 供应商登录 EN 首页 行业资讯 线上展厅 杂志 荣格会议 在线研讨会 视频 展会 白皮书 关于我们 Access 供需大厅 登录/注册 供应商登录 荣格工业精彩聚焦 行业资讯 线上展厅 杂志 荣格会议 在线研讨会 视频 展会 白皮书 关于我们 首页 行业资讯 线上展厅 杂志 荣格会议 在线研讨会 视频 展会 白皮书 关于我们 全部行业 供需大厅 登录/注册 公众号 更多资讯，关注微信公众号 小秘书 更多资讯，关注荣格小秘书 邮箱 您可以联系我们 info@ringiertrade.com 电话 您可以拨打热线 +86-21 6289-5533 x 269 建议或意见 +86-20 2885 5256 顶部 荣格工业资源APP 了解工业圈，从荣格工业资源APP开始。 打开 首页： 线上展厅 > 供应商 > 惠州市三优聚碳塑料有限公司 惠州市三优聚碳塑料有限公司 微信发现扫一扫：分享 微信扫码分享 复制并分享链接 收藏 所属行业： 应用行",
+        "main_products": [],
+        "materials": [
+          "PC",
+          "聚碳酸酯",
+          "ABS",
+          "改性"
+        ],
+        "processes": [
+          "改性",
+          "挤出"
+        ],
+        "equipment": [],
+        "machine_count": "",
+        "injection_machine_tonnage_range": "",
+        "factory_area": "",
+        "employee_count": "",
+        "annual_capacity": "",
+        "certifications": [],
+        "testing_equipment": [
+          "阻燃"
+        ],
+        "quality_capabilities": [
+          "SGS",
+          "检测"
+        ],
+        "customer_cases": [],
+        "export_markets": [],
+        "contact_info": {},
+        "source_pages": [
+          "https://www.industrysourcing.cn/showroom/suppliers/info/42162"
+        ]
+      },
+      "tianyancha_profile": {
+        "legal_entity_name": "",
+        "credit_code": "",
+        "founded_date": "",
+        "registered_capital": "",
+        "paid_in_capital": "",
+        "legal_representative": "",
+        "company_status": "",
+        "registered_address": "",
+        "business_scope": "",
+        "industry": "",
+        "insured_employee_count": "",
+        "risk_notes": [],
+        "source_url": "",
+        "queried_at": ""
+      },
+      "evidence": [
+        {
+          "field": "candidate_source",
+          "value": "惠州市三优聚碳塑料有限公司 聚碳酸酯PC PC/ABS改性",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "search_engine",
+          "evidence_text": "公开搜索结果显示其与聚碳酸酯 PC、PC/ABS 改性相关。",
+          "confidence": 0.6,
+          "captured_at": "2026-05-28T20:18:07.475656+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "PC",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "惠州市三优聚碳塑料有限公司拥有Ø65mm同向平行双螺杆挤出机四套，Ø80mm单螺杆子母挤出机6套， 及其他辅助设施和测试设备。直接进口优质PC粉体原材料和名牌添加剂，原材料的供货商主要有美国GE、日本帝人、日本三菱、日本出光等品牌公司。在优质原材料的基础上，应用先进技术配方，从事聚碳酸酯PC ， PC/ABS合金的增韧、阻燃、 防UV等塑料改性。部分产品型号定",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:09.502363+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "聚碳酸酯",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "C粉体原材料和名牌添加剂，原材料的供货商主要有美国GE、日本帝人、日本三菱、日本出光等品牌公司。在优质原材料的基础上，应用先进技术配方，从事聚碳酸酯PC ， PC/ABS合金的增韧、阻燃、 防UV等塑料改性。部分产品型号定期参加SGS检测，并出具检测报告。 友情链接： 行业子站 快捷入口 媒体中心 荣格会议 在线研讨会 隐私政策 联系我们 加入我们 网站地图 全行业",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:09.502396+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "ABS",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "，原材料的供货商主要有美国GE、日本帝人、日本三菱、日本出光等品牌公司。在优质原材料的基础上，应用先进技术配方，从事聚碳酸酯PC ， PC/ABS合金的增韧、阻燃、 防UV等塑料改性。部分产品型号定期参加SGS检测，并出具检测报告。 友情链接： 行业子站 快捷入口 媒体中心 荣格会议 在线研讨会 隐私政策 联系我们 加入我们 网站地图 全行业内容矩阵 关注我们 微",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:09.502400+00:00"
+        },
+        {
+          "field": "materials",
+          "value": "改性",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "人、日本三菱、日本出光等品牌公司。在优质原材料的基础上，应用先进技术配方，从事聚碳酸酯PC ， PC/ABS合金的增韧、阻燃、 防UV等塑料改性。部分产品型号定期参加SGS检测，并出具检测报告。 友情链接： 行业子站 快捷入口 媒体中心 荣格会议 在线研讨会 隐私政策 联系我们 加入我们 网站地图 全行业内容矩阵 关注我们 微信公众号 版权所有©2026 深圳荣",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:09.502403+00:00"
+        },
+        {
+          "field": "testing_equipment",
+          "value": "阻燃",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "要有美国GE、日本帝人、日本三菱、日本出光等品牌公司。在优质原材料的基础上，应用先进技术配方，从事聚碳酸酯PC ， PC/ABS合金的增韧、阻燃、 防UV等塑料改性。部分产品型号定期参加SGS检测，并出具检测报告。 友情链接： 行业子站 快捷入口 媒体中心 荣格会议 在线研讨会 隐私政策 联系我们 加入我们 网站地图 全行业内容矩阵 关注我们 微信公众号 版权所",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:09.502430+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "SGS",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "牌公司。在优质原材料的基础上，应用先进技术配方，从事聚碳酸酯PC ， PC/ABS合金的增韧、阻燃、 防UV等塑料改性。部分产品型号定期参加SGS检测，并出具检测报告。 友情链接： 行业子站 快捷入口 媒体中心 荣格会议 在线研讨会 隐私政策 联系我们 加入我们 网站地图 全行业内容矩阵 关注我们 微信公众号 版权所有©2026 深圳荣格广告有限公司版权所有。 粤",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:09.502629+00:00"
+        },
+        {
+          "field": "quality_capabilities",
+          "value": "检测",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "。在优质原材料的基础上，应用先进技术配方，从事聚碳酸酯PC ， PC/ABS合金的增韧、阻燃、 防UV等塑料改性。部分产品型号定期参加SGS检测，并出具检测报告。 友情链接： 行业子站 快捷入口 媒体中心 荣格会议 在线研讨会 隐私政策 联系我们 加入我们 网站地图 全行业内容矩阵 关注我们 微信公众号 版权所有©2026 深圳荣格广告有限公司版权所有。 粤公网",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:09.502645+00:00"
+        },
+        {
+          "field": "processes",
+          "value": "改性",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "人、日本三菱、日本出光等品牌公司。在优质原材料的基础上，应用先进技术配方，从事聚碳酸酯PC ， PC/ABS合金的增韧、阻燃、 防UV等塑料改性。部分产品型号定期参加SGS检测，并出具检测报告。 友情链接： 行业子站 快捷入口 媒体中心 荣格会议 在线研讨会 隐私政策 联系我们 加入我们 网站地图 全行业内容矩阵 关注我们 微信公众号 版权所有©2026 深圳荣",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:09.502670+00:00"
+        },
+        {
+          "field": "processes",
+          "value": "挤出",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "时间： 主营产品： 公司网址： 进入官网 所在地区： 收藏商家 联系供应商 公司简介 惠州市三优聚碳塑料有限公司拥有Ø65mm同向平行双螺杆挤出机四套，Ø80mm单螺杆子母挤出机6套， 及其他辅助设施和测试设备。直接进口优质PC粉体原材料和名牌添加剂，原材料的供货商主要有美国GE、日本帝人、日本三菱、日本出光等品牌公司。在优质原材料的基础上，应用先进技术配方，从",
+          "confidence": 0.75,
+          "captured_at": "2026-05-28T20:18:09.502673+00:00"
+        },
+        {
+          "field": "geography",
+          "value": "深圳",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "快捷入口 媒体中心 荣格会议 在线研讨会 隐私政策 联系我们 加入我们 网站地图 全行业内容矩阵 关注我们 微信公众号 版权所有©2026 深圳荣格广告有限公司版权所有。 粤公网安备44030002009807号 粤ICP备13023749号",
+          "confidence": 0.65,
+          "captured_at": "2026-05-28T20:18:09.502707+00:00"
+        },
+        {
+          "field": "geography",
+          "value": "惠州",
+          "source_url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+          "source_type": "b2b_platform",
+          "evidence_text": "惠州市三优聚碳塑料有限公司_荣格工业资源网 欢迎来到荣格工业资源网! 荣格工业精彩聚焦 荣格工业资源APP下载入口 供需大厅 Access 登录/注册 供应商登录 EN 首页 行业资讯 线上展厅 杂志 荣格会议 在线研讨会",
+          "confidence": 0.65,
+          "captured_at": "2026-05-28T20:18:09.502711+00:00"
+        }
+      ],
+      "missing_fields": [
+        "scale_revenue_500m",
+        "scale_age_gt_5y",
+        "quality_rohs_equipment",
+        "personnel_engineer_bachelor",
+        "delivery_sample_lt_7d"
+      ],
+      "conflicts": [],
+      "risk_notes": [
+        "天眼查/工商字段未自动登录核验时，不可将成立时间、营收、法定主体视为已确认。"
+      ],
+      "scores": {
+        "scale_fit": 0.0,
+        "geography_fit": 100.0,
+        "technical_fit": 100.0,
+        "quality_fit": 0.0,
+        "personnel_fit": 0.0,
+        "cost_fit": 0.0,
+        "delivery_fit": 0.0,
+        "customer_fit": 0.0,
+        "evidence_confidence": 72.08,
+        "overall_fit": 43.6
+      },
+      "decision": "possible",
+      "reason_to_include": "抓取到部分公开证据，但仍缺少硬性条件核验证据。"
+    }
+  ],
+  "crawl_report": {
+    "query": "需要寻找做塑胶原材料 PC 的供应商，珠三角两个小时车程，营收大于5亿，成立大于5年，需要 RoHS 2.0、密度测试仪、阻燃仪、水分分析仪，通用级、光学级、阻燃级 PC、ABS 开发经验，有改性工程师，本科以上，PC 聚合能力优先，打样小于7天",
+    "platforms_used": [
+      "seed_urls:data/seed_urls/pc_supplier_prd.json"
+    ],
+    "pages_visited": 11,
+    "profiles_found": 2,
+    "profiles_extracted": 2,
+    "duplicates_merged": 0,
+    "blocked_pages": [],
+    "captcha_pages": [],
+    "failed_urls": [
+      "https://www.seonlon.com/ | <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.seonlon.com'. (_ssl.c:1028)>",
+      "https://dg1668.gys.cn/ | HTTP 520",
+      "https://gddafu.com/ | <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1028)>",
+      "https://baifuplastics.gys.cn/ | HTTP 520",
+      "https://gzgangyangdaplastic.gys.cn/ | HTTP 520",
+      "https://gdsisen2019.gys.cn/ | HTTP 520"
+    ],
+    "notes": []
+  }
+}

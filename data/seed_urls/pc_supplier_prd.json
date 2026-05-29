@@ -1,0 +1,46 @@
+{
+  "source": "public_search_results",
+  "description": "入口 URL 来自公开搜索结果；Agent 仍需实时抓取页面证据，不使用本文件中的文字作为结论。",
+  "urls": [
+    {
+      "title": "广东信隆新材料股份有限公司 PC塑料 阻燃塑料 工程塑料",
+      "url": "https://www.seonlon.com/",
+      "note": "公开搜索结果显示其与 PC塑料、阻燃塑料、工程塑料相关。"
+    },
+    {
+      "title": "广东塑聚新材料 改性塑料 阻燃ABS 阻燃PBT/PC",
+      "url": "https://www.sujuplas.com/",
+      "note": "公开搜索结果显示其与改性塑料、RoHS、阻燃 PBT/PC 相关。"
+    },
+    {
+      "title": "东莞市宝润工程塑料有限公司 PC PC/ABS 改性工程塑料",
+      "url": "https://dg1668.gys.cn/",
+      "note": "公开搜索结果显示其与 PC、PC/ABS、ROHS、工程塑料相关。"
+    },
+    {
+      "title": "佛山市达孚新材料有限公司 光学级透明PC 工程塑料薄膜",
+      "url": "https://gddafu.com/",
+      "note": "公开搜索结果显示其与光学级透明 PC、工程塑料薄膜相关。"
+    },
+    {
+      "title": "东莞市百富塑料科技有限公司 PC/ABS PC 改性工程塑料",
+      "url": "https://baifuplastics.gys.cn/",
+      "note": "公开搜索结果显示其与 PC/ABS、PC、ROHS、改性材料相关。"
+    },
+    {
+      "title": "广州市港洋达塑料有限公司 阻燃PC LED光学PC",
+      "url": "https://gzgangyangdaplastic.gys.cn/",
+      "note": "公开搜索结果显示其与阻燃 PC、LED 光学 PC、改性工程塑料相关。"
+    },
+    {
+      "title": "惠州市三优聚碳塑料有限公司 聚碳酸酯PC PC/ABS改性",
+      "url": "https://www.industrysourcing.cn/showroom/suppliers/info/42162",
+      "note": "公开搜索结果显示其与聚碳酸酯 PC、PC/ABS 改性相关。"
+    },
+    {
+      "title": "广东四森科技有限公司 聚碳酸酯塑料管 PC管 ABS管材",
+      "url": "https://gdsisen2019.gys.cn/",
+      "note": "公开搜索结果显示其与聚碳酸酯 PC 管、ABS 管材相关。"
+    }
+  ]
+}

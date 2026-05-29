@@ -1,0 +1,50 @@
+{
+  "category": "塑胶原材料 PC 供应商",
+  "materials": ["PC", "聚碳酸酯", "ABS"],
+  "processes": ["改性", "聚合", "注塑材料开发"],
+  "target_region": "珠三角两小时车程范围",
+  "requirements": {
+    "geography": [
+      "珠三角两个小时之内的车程"
+    ],
+    "scale": [
+      "营收大于 5 亿",
+      "成立时间大于 5 年"
+    ],
+    "quality_technical": [
+      "必须有 RoHS 2.0",
+      "必须有密度测试仪",
+      "必须有阻燃仪",
+      "必须有水分分析仪",
+      "必须有通用级 PC/ABS 开发经验",
+      "必须有光学级 PC/ABS 开发经验",
+      "必须有阻燃级 PC/ABS 开发经验"
+    ],
+    "personnel": [
+      "有改性工程师",
+      "改性工程师学历本科以上"
+    ],
+    "cost": [
+      "有 PC 聚合能力的优先"
+    ],
+    "delivery": [
+      "打样时长小于 7 天"
+    ]
+  },
+  "source_policy": {
+    "primary": "供应商官网",
+    "verification": "天眼查",
+    "fallback": ["阿里巴巴", "1688", "慧聪网", "Made-in-China", "行业目录"],
+    "note": "官网优先抽取供应商简介和能力信息；官网缺失字段再用 B2B 平台补充；天眼查用于企业主体和行业核验。"
+  },
+  "expected_agent_behavior": [
+    "先将需求解析成 must-have、nice-to-have、exclusion 和 evidence_required。",
+    "先发现候选供应商，再找官网。",
+    "官网优先抽取公司简介、产品、材料、设备、质量体系、人员、打样交期。",
+    "初筛通过后再用已登录天眼查点状核验企业主体。",
+    "输出每个字段的 source_url、evidence_text、confidence。",
+    "不能用宣传语直接证明能力，必须保留具体证据。",
+    "遇到天眼查登录、验证码或权限限制时标记 needs_manual_verification。"
+  ]
+}
+

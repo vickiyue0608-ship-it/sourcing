@@ -1,9 +1,22 @@
 // === 状态 ===
 let ws = null;
+let intentionallyClosed = false;
 let suppliers = [];
 let sortField = null;
 let sortAsc = true;
 let selectedIndices = new Set();
+let renderPending = false;   // rAF 批处理标志
+
+// === 安全工具 ===
+function escapeHtml(str) {
+    if (str == null) return "-";
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 
 const statusMap = {
     searching: { text: "搜索中", class: "status-searching" },
@@ -13,15 +26,20 @@ const statusMap = {
     error: { text: "出错", class: "status-error" },
 };
 
-const stepOrder = ["login", "search", "shop_info", "inquiry", "collect", "analysis"];
+const stepOrder = ["parse", "login", "search", "shop_info", "extract", "inquiry", "collect", "analysis"];
 
 // === WebSocket ===
 function connectWS() {
     const protocol = location.protocol === "https:" ? "wss:" : "ws:";
     ws = new WebSocket(`${protocol}//${location.host}/ws`);
-    ws.onopen = () => console.log("WebSocket 已连接");
+    window.ws = ws;
+    ws.onopen = () => {
+        console.log("WebSocket 已连接");
+        const btn = document.getElementById("btnSubmit");
+        if (btn) btn.disabled = false;
+    };
     ws.onmessage = (event) => handleMessage(JSON.parse(event.data));
-    ws.onclose = () => setTimeout(connectWS, 3000);
+    ws.onclose = () => { if (!intentionallyClosed) setTimeout(connectWS, 3000); };
     ws.onerror = (err) => console.error("WebSocket 错误", err);
 }
 
@@ -40,6 +58,10 @@ function submitRequest() {
     const input = document.getElementById("requirement");
     const requirement = input.value.trim();
     if (!requirement) return;
+    if (!ws || ws.readyState !== WebSocket.OPEN) {
+        handleError({ message: "服务连接中，请稍后重试" });
+        return;
+    }
 
     ws.send(JSON.stringify({ type: "procurement_request", requirement }));
     document.getElementById("btnSubmit").disabled = true;
@@ -57,9 +79,11 @@ function submitRequest() {
 }
 
 function cancelRequest() {
+    intentionallyClosed = true;
     ws.send(JSON.stringify({ type: "cancel" }));
     document.getElementById("btnSubmit").disabled = false;
     document.getElementById("btnCancel").style.display = "none";
+    document.getElementById("spinner").style.display = "none";
 }
 
 // === 进度 ===
@@ -72,16 +96,23 @@ function handleProgress(msg) {
             else if (i === stepIdx) el.className = msg.status === "success" ? "step done" : "step active";
             else el.className = "step";
         }
-        const pct = Math.round(((stepIdx + (msg.status === "success" ? 1 : 0.5)) / stepOrder.length) * 100);
-        document.getElementById("progressBar").style.width = pct + "%";
+        const pct = (stepIdx + (msg.status === "success" ? 1 : 0.5)) / stepOrder.length;
+        document.getElementById("progressBar").style.transform = `scaleX(${pct.toFixed(3)})`;
+    }
+
+    // 流程推进时隐藏验证码区域
+    if (msg.step !== "login") {
+        document.getElementById("captchaSection").style.display = "none";
     }
 
     const log = document.getElementById("progressLog");
-    const icon = msg.status === "success" ? "\u2705" : msg.status === "error" ? "\u274c" : "\ud83d\udd04";
-    log.innerHTML += `<p>${icon} ${msg.message}</p>`;
+    const icon = msg.status === "success" ? "✅" : msg.status === "error" ? "❌" : "🔄";
+    const p = document.createElement("p");
+    p.textContent = `${icon} ${msg.message}`;
+    log.appendChild(p);
     log.scrollTop = log.scrollHeight;
 
-    if (msg.step === "analysis" && msg.status === "success") {
+    if (msg.step === "analysis" && (msg.status === "success" || msg.status === "error")) {
         document.getElementById("spinner").style.display = "none";
         document.getElementById("btnSubmit").disabled = false;
         document.getElementById("btnCancel").style.display = "none";
@@ -90,7 +121,7 @@ function handleProgress(msg) {
 
 function resetSteps() {
     stepOrder.forEach(s => document.getElementById(`step-${s}`).className = "step");
-    document.getElementById("progressBar").style.width = "0%";
+    document.getElementById("progressBar").style.transform = "scaleX(0)";
     document.getElementById("spinner").style.display = "inline-block";
 }
 
@@ -103,7 +134,18 @@ function handleSupplierUpdate(msg) {
         while (suppliers.length < idx) suppliers.push({});
         suppliers[idx] = msg.supplier;
     }
-    renderTable();
+    scheduleRender();
+}
+
+// 用 requestAnimationFrame 批处理高频渲染请求
+// 同一帧内多次调用只渲染一次，避免 WS 消息爆发时重复 DOM 重建
+function scheduleRender() {
+    if (renderPending) return;
+    renderPending = true;
+    requestAnimationFrame(() => {
+        renderPending = false;
+        renderTable();
+    });
 }
 
 // === 表格渲染 ===
@@ -121,23 +163,26 @@ function renderTable() {
         });
     }
 
+    // 建立 name→realIdx 映射，避免 O(n²) indexOf
+    const indexMap = new Map(suppliers.map((s, i) => [s, i]));
+
     const tbody = document.getElementById("supplierTable");
     tbody.innerHTML = data.map((s) => {
-        const realIdx = suppliers.indexOf(s);
+        const realIdx = indexMap.get(s) ?? -1;
         const q = s.quote || {};
-        const st = statusMap[s.status] || { text: s.status || "-", class: "" };
+        const st = statusMap[s.status] || { text: escapeHtml(s.status) || "-", class: "" };
         return `<tr>
-            <td><input type="checkbox" ${selectedIndices.has(realIdx) ? "checked" : ""} onchange="toggleSelect(${realIdx})" /></td>
-            <td>${s.name || "-"}</td>
-            <td>${s.rating || "-"}</td>
-            <td>${s.years_in_business ? s.years_in_business + "\u5e74" : "-"}</td>
-            <td>${s.company_scale || "-"}</td>
-            <td>${s.repurchase_rate || "-"}</td>
-            <td>${q.unit_price != null ? q.unit_price : "-"}</td>
-            <td>${q.moq != null ? q.moq : "-"}</td>
-            <td>${q.delivery_days != null ? q.delivery_days + "\u5929" : "-"}</td>
-            <td>${q.payment_terms || "-"}</td>
-            <td><span class="${st.class}">${st.text}</span></td>
+            <td><input type="checkbox" aria-label="选择${escapeHtml(s.name)}" ${selectedIndices.has(realIdx) ? "checked" : ""} onchange="toggleSelect(${realIdx})" /></td>
+            <td class="cell-name" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</td>
+            <td>${escapeHtml(s.rating)}</td>
+            <td>${s.years_in_business != null ? escapeHtml(s.years_in_business) + "年" : "-"}</td>
+            <td>${escapeHtml(s.company_scale)}</td>
+            <td>${escapeHtml(s.repurchase_rate)}</td>
+            <td>${q.unit_price != null ? escapeHtml(q.unit_price) : "-"}</td>
+            <td>${q.moq != null ? escapeHtml(q.moq) : "-"}</td>
+            <td>${q.delivery_days != null ? escapeHtml(q.delivery_days) + "天" : "-"}</td>
+            <td>${escapeHtml(q.payment_terms)}</td>
+            <td><span class="${escapeHtml(st.class)}">${escapeHtml(st.text)}</span></td>
         </tr>`;
     }).join("");
 }
@@ -187,7 +232,7 @@ function toggleSelect(idx) {
     if (selectedIndices.has(idx)) selectedIndices.delete(idx);
     else selectedIndices.add(idx);
     updateCompareButton();
-    renderTable();
+    scheduleRender();
 }
 
 function toggleAll() {
@@ -195,7 +240,7 @@ function toggleAll() {
     if (checked) suppliers.forEach((_, i) => selectedIndices.add(i));
     else selectedIndices.clear();
     updateCompareButton();
-    renderTable();
+    scheduleRender();
 }
 
 function updateCompareButton() {
@@ -217,7 +262,7 @@ function showCompare() {
         { key: "company_scale", label: "\u89c4\u6a21", getter: s => parseInt((s.company_scale || "0").replace(/\D/g, "")), lower: false, suffix: "\u4eba+" },
     ];
 
-    let html = `<tr><th></th>${selected.map(s => `<th>${s.name}</th>`).join("")}</tr>`;
+    let html = `<tr><th></th>${selected.map(s => `<th>${escapeHtml(s.name)}</th>`).join("")}</tr>`;
     for (const dim of dimensions) {
         const values = selected.map(dim.getter);
         const validValues = values.filter(v => v != null && !isNaN(v));
@@ -254,43 +299,126 @@ function handleReport(msg) {
     section.style.display = "block";
 
     let html = "";
+    if (data.mode === "supplier_intelligence") {
+        html = renderSupplierIntelligenceReport(data);
+        document.getElementById("reportContent").innerHTML = html;
+        document.getElementById("spinner").style.display = "none";
+        document.getElementById("btnSubmit").disabled = false;
+        document.getElementById("btnCancel").style.display = "none";
+        return;
+    }
     if (data.recommendation) {
         html += `<div class="recommendation">
-            <h3>\u63a8\u8350\u4f9b\u5e94\u5546\uff1a${data.recommendation.supplier}</h3>
-            <p>${data.recommendation.reason}</p>
+            <h3>推荐供应商：${escapeHtml(data.recommendation.supplier)}</h3>
+            <p>${escapeHtml(data.recommendation.reason)}</p>
         </div>`;
     }
     if (data.analysis) {
         const a = data.analysis;
         if (a.historical_benchmark) {
-            html += `<div class="analysis-item"><h4>\u5386\u53f2\u4ef7\u683c\u5bf9\u6bd4</h4><p>${a.historical_benchmark}</p></div>`;
+            html += `<div class="analysis-item"><h4>历史价格对比</h4><p>${escapeHtml(a.historical_benchmark)}</p></div>`;
         }
         if (a.market_trend) {
-            html += `<div class="analysis-item"><h4>\u5e02\u573a\u884c\u60c5</h4><p>${a.market_trend}</p></div>`;
+            html += `<div class="analysis-item"><h4>市场行情</h4><p>${escapeHtml(a.market_trend)}</p></div>`;
         }
         if (a.tco_ranking && a.tco_ranking.length) {
-            html += `<div class="analysis-item"><h4>TCO \u6392\u540d</h4><table class="compare-table">
-                <tr><th>\u4f9b\u5e94\u5546</th><th>\u5355\u4ef7</th><th>TCO</th><th>\u5386\u53f2\u5bf9\u6bd4</th></tr>`;
+            html += `<div class="analysis-item"><h4>TCO 排名</h4><table class="compare-table">
+                <tr><th>供应商</th><th>单价</th><th>TCO</th><th>历史对比</th></tr>`;
             for (const r of a.tco_ranking) {
-                html += `<tr><td>${r.supplier}</td><td>${r.unit_price}</td><td>${r.tco}</td><td>${r.price_vs_history || "-"}</td></tr>`;
+                html += `<tr><td>${escapeHtml(r.supplier)}</td><td>${escapeHtml(r.unit_price)}</td><td>${escapeHtml(r.tco)}</td><td>${escapeHtml(r.price_vs_history)}</td></tr>`;
             }
             html += `</table></div>`;
         }
     }
     if (data.raw_result) {
-        html += `<div class="analysis-item"><h4>\u539f\u59cb\u7ed3\u679c</h4><pre style="white-space:pre-wrap;">${data.raw_result}</pre></div>`;
+        html += `<div class="analysis-item"><h4>原始结果</h4><pre class="raw-result">${escapeHtml(data.raw_result)}</pre></div>`;
     }
 
     document.getElementById("reportContent").innerHTML = html;
 }
 
+function renderSupplierIntelligenceReport(data) {
+    const suppliers = data.suppliers || [];
+    const crawl = data.crawl_report || {};
+    let html = `<div class="analysis-item">
+        <h4>供应商情报报告</h4>
+        <p>${escapeHtml(data.warning || "")}</p>
+        <p>候选供应商：${escapeHtml(crawl.profiles_found || 0)} 家；访问公开页面：${escapeHtml(crawl.pages_visited || 0)} 个；失败链接：${escapeHtml((crawl.failed_urls || []).length)} 个。</p>
+    </div>`;
+
+    if (!suppliers.length) {
+        html += `<div class="analysis-item"><h4>没有可展示候选</h4><p>本次没有从公开搜索结果中抽取到供应商证据，系统未生成假数据。</p></div>`;
+        return html;
+    }
+
+    html += `<div class="supplier-intel-grid">`;
+    for (const supplier of suppliers) {
+        const scores = supplier.scores || {};
+        const evidence = supplier.evidence || [];
+        const topEvidence = evidence.slice(0, 5).map(ev => {
+            const url = escapeHtml(ev.source_url);
+            return `<li>
+                <strong>${escapeHtml(ev.field)}：</strong>${escapeHtml(ev.value)}
+                <a href="${url}" target="_blank" rel="noopener noreferrer">来源</a>
+                <div class="evidence-text">${escapeHtml(ev.evidence_text)}</div>
+            </li>`;
+        }).join("");
+        html += `<article class="supplier-intel-card">
+            <div class="supplier-intel-head">
+                <h4>${escapeHtml(supplier.supplier_name)}</h4>
+                <span class="decision decision-${escapeHtml(supplier.decision)}">${escapeHtml(supplier.decision)}</span>
+            </div>
+            <p>${escapeHtml(supplier.reason_to_include)}</p>
+            <div class="score-row">
+                <span>总分 ${escapeHtml(scores.overall_fit)}</span>
+                <span>技术 ${escapeHtml(scores.technical_fit)}</span>
+                <span>质量 ${escapeHtml(scores.quality_fit)}</span>
+                <span>证据 ${escapeHtml(scores.evidence_confidence)}</span>
+            </div>
+            <p><strong>网站：</strong>${supplier.website ? `<a href="${escapeHtml(supplier.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(supplier.website)}</a>` : "-"}</p>
+            <p><strong>缺失字段：</strong>${escapeHtml((supplier.missing_fields || []).join(", ") || "无")}</p>
+            <ul class="evidence-list">${topEvidence || "<li>暂无证据片段</li>"}</ul>
+        </article>`;
+    }
+    html += `</div>`;
+
+    if ((crawl.failed_urls || []).length) {
+        html += `<details class="analysis-item"><summary>失败或被拦截链接</summary><pre class="raw-result">${escapeHtml((crawl.failed_urls || []).join("\n"))}</pre></details>`;
+    }
+    return html;
+}
+
 // === 错误 ===
 function handleError(msg) {
     const log = document.getElementById("progressLog");
-    log.innerHTML += `<p>\u274c ${msg.message}</p>`;
+    const p = document.createElement("p");
+    p.textContent = `❌ ${msg.message}`;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    document.getElementById("spinner").style.display = "none";
     document.getElementById("btnSubmit").disabled = false;
     document.getElementById("btnCancel").style.display = "none";
 }
 
+// === 主题切换 ===
+function toggleTheme() {
+    const isDark = document.documentElement.classList.toggle("dark");
+    const btn = document.getElementById("btnTheme");
+    btn.textContent = isDark ? "☀️ 亮色" : "🌙 深色";
+    localStorage.setItem("srm-theme", isDark ? "dark" : "light");
+}
+
+function initTheme() {
+    const saved = localStorage.getItem("srm-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.classList.add("dark");
+        const btn = document.getElementById("btnTheme");
+        if (btn) btn.textContent = "☀️ 亮色";
+    }
+}
+
 // === 初始化 ===
+intentionallyClosed = false;
+initTheme();
 connectWS();

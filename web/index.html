@@ -8,12 +8,16 @@
 </head>
 <body>
     <div class="container">
-        <h1>SRM 智能采购系统</h1>
+        <div class="page-header">
+            <h1>SRM 智能采购系统</h1>
+            <button class="btn-theme" id="btnTheme" onclick="toggleTheme()" aria-label="切换深色/亮色模式">🌙 深色</button>
+        </div>
 
         <!-- 输入区 -->
         <div class="input-section">
             <div class="input-row">
-                <input type="text" id="requirement" placeholder="输入采购需求，如：采购1000个M8不锈钢螺栓" onkeydown="if(event.key==='Enter')submitRequest()" />
+                <label for="requirement" class="sr-only">采购需求</label>
+                <input type="text" id="requirement" placeholder="输入采购需求，如：采购1000个M8不锈钢螺栓" onkeydown="if(event.key==='Enter')submitRequest()" aria-label="采购需求" />
                 <button class="btn-submit" id="btnSubmit" onclick="submitRequest()">提交</button>
                 <button class="btn-cancel" id="btnCancel" onclick="cancelRequest()">取消</button>
             </div>
@@ -21,45 +25,47 @@
 
         <!-- 进度区 -->
         <div class="progress-section" id="progressSection">
-            <h3><span class="spinner" id="spinner"></span>处理中...</h3>
+            <h2><span class="spinner" id="spinner" aria-hidden="true"></span>处理中...</h2>
             <div class="progress-bar-container">
                 <div class="progress-bar" id="progressBar"></div>
             </div>
             <div class="steps">
+                <div class="step" id="step-parse" data-step="parse">解析需求</div>
                 <div class="step" id="step-login" data-step="login">登录</div>
                 <div class="step" id="step-search" data-step="search">搜索</div>
                 <div class="step" id="step-shop_info" data-step="shop_info">店铺信息</div>
+                <div class="step" id="step-extract" data-step="extract">证据抽取</div>
                 <div class="step" id="step-inquiry" data-step="inquiry">询价</div>
                 <div class="step" id="step-collect" data-step="collect">收集回复</div>
                 <div class="step" id="step-analysis" data-step="analysis">成本分析</div>
             </div>
-            <div class="progress-log" id="progressLog"></div>
+            <div class="progress-log" id="progressLog" aria-live="polite" aria-atomic="false" role="log"></div>
 
             <!-- 验证码 -->
-            <div class="captcha-section" id="captchaSection">
+            <div class="captcha-section" id="captchaSection" role="alert">
                 <p>请在弹出的浏览器窗口中完成验证码：</p>
-                <img id="captchaImg" />
+                <img id="captchaImg" alt="登录验证码，请在浏览器窗口中手动完成验证" />
             </div>
         </div>
 
         <!-- 供应商表格 -->
         <div class="table-section" id="tableSection">
-            <h3>供应商寻源结果</h3>
-            <div class="filters">
-                <label>评分 >=</label>
+            <h2>供应商寻源结果</h2>
+            <div class="filters" role="group" aria-label="筛选条件">
+                <label for="filterRating">评分 &gt;=</label>
                 <select id="filterRating" onchange="applyFilters()">
                     <option value="0">全部</option>
                     <option value="4.0">4.0+</option>
                     <option value="4.5">4.5+</option>
                 </select>
-                <label>交期 <=</label>
+                <label for="filterDelivery">交期 &lt;=</label>
                 <select id="filterDelivery" onchange="applyFilters()">
                     <option value="999">全部</option>
                     <option value="7">7天</option>
                     <option value="15">15天</option>
                     <option value="30">30天</option>
                 </select>
-                <label>规模</label>
+                <label for="filterScale">规模</label>
                 <select id="filterScale" onchange="applyFilters()">
                     <option value="">全部</option>
                     <option value="50">50人+</option>
@@ -69,10 +75,11 @@
                 <button class="btn-reset" onclick="resetFilters()">重置</button>
                 <button class="btn-compare" id="btnCompare" onclick="showCompare()" disabled>对比选中 (<span id="compareCount">0</span>)</button>
             </div>
+            <div class="table-scroll">
             <table>
                 <thead>
                     <tr>
-                        <th width="40"><input type="checkbox" id="checkAll" onchange="toggleAll()" /></th>
+                        <th style="width:40px"><input type="checkbox" id="checkAll" onchange="toggleAll()" aria-label="全选供应商" /></th>
                         <th onclick="sortTable('name')">供应商 <span class="sort-icon"></span></th>
                         <th onclick="sortTable('rating')">评分 <span class="sort-icon"></span></th>
                         <th onclick="sortTable('years_in_business')">成立年限 <span class="sort-icon"></span></th>
@@ -87,18 +94,19 @@
                 </thead>
                 <tbody id="supplierTable"></tbody>
             </table>
+            </div>
         </div>
 
         <!-- 对比面板 -->
         <div class="compare-section" id="compareSection">
-            <h3>供应商对比</h3>
+            <h2>供应商对比</h2>
             <table class="compare-table" id="compareTable"></table>
-            <button class="btn-reset" onclick="hideCompare()" style="margin-top:12px;">关闭对比</button>
+            <button class="btn-reset btn-close-compare" onclick="hideCompare()">关闭对比</button>
         </div>
 
         <!-- 报告区 -->
         <div class="report-section" id="reportSection">
-            <h3>采购推荐报告</h3>
+            <h2>采购推荐报告</h2>
             <div id="reportContent"></div>
         </div>
     </div>
